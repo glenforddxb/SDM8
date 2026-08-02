@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Audit Logs - Software Development Document Environment</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gray-50 text-gray-800 font-sans min-h-screen flex flex-col">
+
+    <header class="bg-blue-900 text-white shadow-lg py-4 px-6 flex justify-between items-center">
+        <div class="flex items-center space-x-3">
+            <h1 class="text-xl font-black uppercase tracking-wider" th:text="${appName}">Software Development Document Environment</h1>
+        </div>
+        <a href="/" class="bg-blue-600 hover:bg-blue-700 text-white text-xs font-bold px-4 py-2 rounded-lg">
+            🏠 Back to Dashboard
+        </a>
+    </header>
+
+    <div class="flex-1 max-w-7xl w-full mx-auto p-6 space-y-6">
+        <div class="bg-white border rounded-xl shadow-sm p-6">
+            <h2 class="text-lg font-bold text-gray-800 border-b pb-4 mb-6">📋 Complete Security & Audit Log</h2>
+
+            <div class="overflow-x-auto">
+                <table class="w-full text-left border-collapse text-xs">
+                    <thead>
+                        <tr class="bg-gray-100 uppercase text-gray-500 font-bold border-b">
+                            <th class="p-3">Timestamp</th>
+                            <th class="p-3">User</th>
+                            <th class="p-3">Action Type</th>
+                            <th class="p-3">IP Address</th>
+                            <th class="p-3">Description</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr th:each="log : ${logs}" class="border-b hover:bg-gray-50">
+                            <td class="p-3 text-gray-500 font-semibold" th:text="${#temporals.format(log.createdAt, 'yyyy-MM-dd HH:mm:ss')}">Time</td>
+                            <td class="p-3 font-bold text-gray-700" th:text="${log.username}">user</td>
+                            <td class="p-3">
+                                <span class="bg-blue-100 text-blue-800 px-2.5 py-0.5 rounded font-extrabold uppercase" th:text="${log.actionType}">ACTION</span>
+                            </td>
+                            <td class="p-3 text-gray-600" th:text="${log.ipAddress}">IP</td>
+                            <td class="p-3 text-gray-600" th:text="${log.description}">Description</td>
+                        </tr>
+                        <tr th:if="${#lists.isEmpty(logs)}">
+                            <td colspan="5" class="p-6 text-center text-gray-400 italic">No audit logs available.</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <footer class="bg-gray-100 border-t py-4 text-center text-xs text-gray-500 mt-auto">
+        <p>&copy; 2026 Software Development Document Environment. Security Logs.</p>
+    </footer>
+</body>
+</html>

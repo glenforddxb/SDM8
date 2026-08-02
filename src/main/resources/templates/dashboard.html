@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title th:text="${appName}">Software Development Document Environment</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        .phase-tab-active {
+            border-bottom: 3px solid #1d4ed8;
+            color: #1d4ed8;
+            font-weight: 700;
+        }
+    </style>
+</head>
+<body class="bg-gray-50 text-gray-800 font-sans min-h-screen flex flex-col">
+
+    <!-- Top Header Navigation Bar -->
+    <header class="bg-blue-900 text-white shadow-lg py-4 px-6 flex justify-between items-center">
+        <div class="flex items-center space-x-3">
+            <div class="bg-blue-700 p-2 rounded-lg">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7v8a2 2 0 002 2h6M8 7V5a2 2 0 012-2h4a2 2 0 012 2v2M8 7h8m0 0v8a2 2 0 01-2 2H10a2 2 0 01-2-2v-8m0 0H6a2 2 0 00-2 2v8a2 2 0 002 2h12a2 2 0 002-2v-8a2 2 0 00-2-2h-2"></path>
+                </svg>
+            </div>
+            <div>
+                <h1 class="text-xl font-black uppercase tracking-wider" th:text="${appName}">Software Development Document Environment</h1>
+                <p class="text-xs text-blue-200">SDLC Compliance & Documentation Engine</p>
+            </div>
+        </div>
+
+        <div class="flex items-center space-x-4">
+            <div class="text-right">
+                <span class="block text-sm font-bold" th:text="${#authentication.name}">Username</span>
+                <span class="block text-[10px] bg-blue-800 text-blue-200 px-2 py-0.5 rounded-full font-semibold uppercase inline-block"
+                      th:text="${#authentication.authorities[0].authority}">ROLE</span>
+            </div>
+            <a href="/logout" class="bg-red-600 hover:bg-red-700 text-white text-xs font-bold px-4 py-2 rounded-lg transition duration-150 transform active:scale-95 shadow">
+                Logout
+            </a>
+        </div>
+    </header>
+
+    <!-- Main Workspace -->
+    <div class="flex-1 flex flex-col lg:flex-row">
+
+        <!-- Left Admin Control / Configuration Panel -->
+        <aside class="w-full lg:w-80 bg-white border-r border-gray-200 p-6 space-y-6">
+            <!-- Navigation Links -->
+            <div class="space-y-1">
+                <h3 class="text-xs font-bold text-gray-400 uppercase tracking-wider mb-2">Navigation</h3>
+                <a href="/" class="flex items-center space-x-3 px-4 py-2.5 rounded-lg bg-blue-50 text-blue-700 font-bold text-sm">
+                    <span>🏠 Main Dashboard</span>
+                </a>
+                <a href="/admin/users" class="flex items-center space-x-3 px-4 py-2.5 rounded-lg text-gray-600 hover:bg-gray-100 font-semibold text-sm transition">
+                    <span>👥 User Accounts</span>
+                </a>
+                <a href="/audit-logs" class="flex items-center space-x-3 px-4 py-2.5 rounded-lg text-gray-600 hover:bg-gray-100 font-semibold text-sm transition">
+                    <span>📋 Audit Trails</span>
+                </a>
+            </div>
+
+            <!-- Global Configurations Panel -->
+            <div class="bg-gray-50 rounded-xl p-4 border border-gray-200 space-y-4">
+                <h3 class="text-sm font-black text-gray-700 border-b pb-2 flex justify-between items-center">
+                    <span>⚙️ Configurations</span>
+                    <span class="text-[10px] text-blue-600 font-semibold">Realtime</span>
+                </h3>
+                <form th:action="@{/settings/save}" method="POST" class="space-y-4">
+                    <div>
+                        <label class="block text-[11px] font-bold text-gray-500 uppercase">App Title</label>
+                        <input type="text" name="appName" th:value="${appName}" required
+                               class="w-full mt-1 px-3 py-1.5 bg-white border rounded text-xs focus:ring focus:ring-blue-200">
+                    </div>
+                    <div>
+                        <label class="block text-[11px] font-bold text-gray-500 uppercase">Polling Directory</label>
+                        <input type="text" name="pollingFolderPath" th:value="${pollingFolderPath}" required
+                               class="w-full mt-1 px-3 py-1.5 bg-white border rounded text-xs">
+                    </div>
+
+                    <!-- LDAP Toggle -->
+                    <div class="flex items-center justify-between">
+                        <div>
+                            <label class="block text-[11px] font-bold text-gray-500 uppercase">LDAP Authenticate</label>
+                            <span class="text-[9px] text-gray-400">Windows Active Directory</span>
+                        </div>
+                        <label class="relative inline-flex items-center cursor-pointer">
+                            <input type="checkbox" name="ldapEnabled" value="true" th:checked="${ldapEnabled}" class="sr-only peer">
+                            <div class="w-9 h-5 bg-gray-200 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-4 after:w-4 after:transition-all peer-checked:bg-blue-600"></div>
+                        </label>
+                    </div>
+
+                    <!-- Notification Toggle -->
+                    <div class="flex items-center justify-between">
+                        <div>
+                            <label class="block text-[11px] font-bold text-gray-500 uppercase">Alert & SMS Toggles</label>
+                            <span class="text-[9px] text-gray-400">SMTP and Inbound Alerts</span>
+                        </div>
+                        <label class="relative inline-flex items-center cursor-pointer">
+                            <input type="checkbox" name="notificationsEnabled" value="true" th:checked="${notificationsEnabled}" class="sr-only peer">
+                            <div class="w-9 h-5 bg-gray-200 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-4 after:w-4 after:transition-all peer-checked:bg-blue-600"></div>
+                        </label>
+                    </div>
+
+                    <button type="submit" class="w-full bg-blue-600 hover:bg-blue-700 text-white text-xs font-bold py-2 rounded shadow transition">
+                        Save System Settings
+                    </button>
+                </form>
+            </div>
+
+            <!-- Professional Document Exporter Component -->
+            <div class="bg-gradient-to-br from-blue-900 to-indigo-950 text-white rounded-xl p-5 shadow-md space-y-3">
+                <h3 class="text-xs font-black tracking-widest text-blue-300 uppercase">Document Generators</h3>
+                <p class="text-[10px] text-gray-300">Download professionally generated specification deliverables containing live DB audit logs, specifications and JUnit specs.</p>
+                <div class="grid grid-cols-1 gap-2 pt-1">
+                    <a href="/export/word" class="bg-white/10 hover:bg-white/20 text-xs py-1.5 px-3 rounded text-center font-bold flex items-center justify-center space-x-2 transition">
+                        <span>📝 Download Word Spec</span>
+                    </a>
+                    <a href="/export/excel" class="bg-white/10 hover:bg-white/20 text-xs py-1.5 px-3 rounded text-center font-bold flex items-center justify-center space-x-2 transition">
+                        <span>📊 Download Excel Sheet</span>
+                    </a>
+                    <a href="/export/powerpoint" class="bg-white/10 hover:bg-white/20 text-xs py-1.5 px-3 rounded text-center font-bold flex items-center justify-center space-x-2 transition">
+                        <span>🎥 Download PPT Slides</span>
+                    </a>
+                </div>
+            </div>
+        </aside>
+
+        <!-- Right Working Workspace Area -->
+        <main class="flex-1 p-6 lg:p-8 space-y-6 overflow-y-auto">
+
+            <!-- Toast / Message Box -->
+            <div th:if="${message}" class="p-4 bg-green-50 border-l-4 border-green-500 rounded-lg text-green-700 text-xs font-bold shadow-sm" th:text="${message}"></div>
+            <div th:if="${error}" class="p-4 bg-red-50 border-l-4 border-red-500 rounded-lg text-red-700 text-xs font-bold shadow-sm" th:text="${error}"></div>
+
+            <!-- Statistics Bar -->
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
+                <div class="bg-white border p-4 rounded-xl shadow-sm">
+                    <span class="block text-xs font-bold text-gray-400 uppercase">Total Deliverables</span>
+                    <span class="text-2xl font-black text-gray-800" th:text="${totalDeliverablesCount}">74</span>
+                </div>
+                <div class="bg-white border p-4 rounded-xl shadow-sm">
+                    <span class="block text-xs font-bold text-gray-400 uppercase">Processed Logs</span>
+                    <span class="text-2xl font-black text-blue-600" th:text="${submissionsCount}">0</span>
+                </div>
+                <div class="bg-white border p-4 rounded-xl shadow-sm">
+                    <span class="block text-xs font-bold text-gray-400 uppercase">Pending Review</span>
+                    <span class="text-2xl font-black text-amber-500" th:text="${pendingCount}">0</span>
+                </div>
+                <div class="bg-white border p-4 rounded-xl shadow-sm">
+                    <span class="block text-xs font-bold text-gray-400 uppercase">Active DB Profile</span>
+                    <span class="text-sm bg-green-100 text-green-700 font-bold px-2 py-1 rounded inline-block mt-1">H2 Memory</span>
+                </div>
+            </div>
+
+            <!-- Maker Section: Form to Submit/Mock Upload -->
+            <div class="bg-white border rounded-xl shadow-sm p-6" th:if="${#authorization.expression('hasRole(''ROLE_MAKER'')') or #authorization.expression('hasRole(''ROLE_ADMIN'')')}">
+                <h3 class="text-sm font-bold text-gray-800 uppercase border-b pb-2 mb-4 flex items-center space-x-2">
+                    <span>📤 Maker Portal: Submit SDLC Deliverable Document</span>
+                </h3>
+                <form th:action="@{/submissions/submit}" method="POST" enctype="multipart/form-data" class="grid grid-cols-1 md:grid-cols-4 gap-4">
+                    <div>
+                        <label class="block text-xs font-bold text-gray-500 uppercase">App Code (3 Chars)</label>
+                        <input type="text" name="appCode" value="ADM" maxlength="3" required
+                               class="w-full mt-1 px-3 py-2 border rounded-lg text-sm uppercase">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold text-gray-500 uppercase">Version Number</label>
+                        <input type="text" name="versionNo" value="v1.0.0" required
+                               class="w-full mt-1 px-3 py-2 border rounded-lg text-sm">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold text-gray-500 uppercase">Document Code</label>
+                        <input type="text" name="documentCode" value="BRD-SYS-001" required
+                               class="w-full mt-1 px-3 py-2 border rounded-lg text-sm">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold text-gray-500 uppercase">Select Target SDLC Deliverable</label>
+                        <select name="docId" required class="w-full mt-1 px-3 py-2 border rounded-lg text-sm">
+                            <option th:each="d : ${allDeliverables}" th:value="${d.docId}" th:text="${d.docId + ' - ' + d.docTitle}"></option>
+                        </select>
+                    </div>
+                    <div class="md:col-span-3">
+                        <label class="block text-xs font-bold text-gray-500 uppercase">Choose File (Word, Excel, PPT, XML, etc.)</label>
+                        <input type="file" name="file" required class="w-full mt-1 text-sm text-gray-500 file:mr-4 file:py-2 file:px-4 file:rounded-full file:border-0 file:text-xs file:font-semibold file:bg-blue-50 file:text-blue-700 hover:file:bg-blue-100">
+                    </div>
+                    <div class="flex items-end">
+                        <button type="submit" class="w-full bg-blue-600 hover:bg-blue-700 text-white font-bold py-2.5 rounded-lg text-sm transition">
+                            Submit File
+                        </button>
+                    </div>
+                </form>
+            </div>
+
+            <!-- Tabs Section representing the 7 Phases of SDLC -->
+            <div class="bg-white border rounded-xl shadow-sm overflow-hidden">
+                <div class="bg-gray-50 border-b px-6 py-4 flex flex-col md:flex-row justify-between items-start md:items-center">
+                    <h3 class="text-sm font-bold text-gray-800 uppercase">📂 SDLC Interactive Specification Map</h3>
+                    <!-- Application filter -->
+                    <form th:action="@{/}" method="GET" class="flex items-center space-x-2 mt-2 md:mt-0">
+                        <input type="text" name="filterAppCode" th:value="${filterAppCode}" placeholder="App Code (3 Chars)" class="px-3 py-1 border rounded text-xs uppercase w-32">
+                        <button type="submit" class="bg-blue-600 text-white px-3 py-1 rounded text-xs font-bold">Filter</button>
+                    </form>
+                </div>
+
+                <!-- 7 Phase Navigation Tabs -->
+                <div class="border-b overflow-x-auto flex">
+                    <a th:each="p : ${phases}"
+                       th:href="@{/(activePhase=${p}, filterAppCode=${filterAppCode})}"
+                       th:text="${p}"
+                       th:classappend="${p == activePhase} ? 'phase-tab-active' : 'text-gray-500 hover:text-blue-600'"
+                       class="px-5 py-3 text-xs uppercase tracking-wider font-semibold border-b-2 border-transparent transition inline-block whitespace-nowrap">
+                       Phase Name
+                    </a>
+                </div>
+
+                <!-- Deliverables Grid inside the Active Phase frame -->
+                <div class="p-6">
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+
+                        <!-- Mapped deliverable card -->
+                        <div th:each="d : ${deliverablesInPhase}" class="bg-gray-50 border border-gray-200 rounded-xl p-5 space-y-3 flex flex-col justify-between hover:border-blue-300 transition duration-150">
+                            <div class="space-y-1">
+                                <div class="flex justify-between items-center">
+                                    <span class="text-[10px] bg-blue-100 text-blue-700 font-extrabold px-2.5 py-0.5 rounded-full uppercase" th:text="${d.docId}">P001</span>
+                                    <span class="text-[10px] text-gray-400 font-bold" th:text="${activePhase}">Phase</span>
+                                </div>
+                                <h4 class="text-sm font-black text-gray-800" th:text="${d.docTitle}">Deliverable Document Title</h4>
+                                <p class="text-xs text-gray-500" th:text="${d.docDescription}">Deliverable description</p>
+                            </div>
+
+                            <!-- Submission list mapped under this deliverable -->
+                            <div class="border-t pt-3 space-y-2">
+                                <h5 class="text-[10px] font-bold text-gray-400 uppercase tracking-wider">Submissions Log</h5>
+
+                                <div th:if="${#lists.isEmpty(submissionsMap[d.docId])}" class="text-[11px] text-gray-400 italic">No files submitted yet.</div>
+
+                                <div th:each="sub : ${submissionsMap[d.docId]}" class="bg-white border rounded p-2.5 space-y-1 text-xs">
+                                    <div class="flex justify-between items-start">
+                                        <div class="font-bold text-blue-800">
+                                            <span th:text="${sub.appCode}">ADM</span> - <span th:text="${sub.documentCode}">BRD-001</span> (<span th:text="${sub.versionNo}">v1.0</span>)
+                                        </div>
+                                        <span class="text-[9px] px-1.5 py-0.5 rounded font-extrabold uppercase"
+                                              th:classappend="${sub.status == 'APPROVED' ? 'bg-green-100 text-green-700' : (sub.status == 'REJECTED' ? 'bg-red-100 text-red-700' : 'bg-amber-100 text-amber-700')}"
+                                              th:text="${sub.status}">PENDING</span>
+                                    </div>
+                                    <div class="text-[11px] text-gray-500 truncate" th:text="${'File: ' + sub.fileName}">File name</div>
+                                    <div class="text-[10px] text-gray-400" th:text="${'Submitted by ' + sub.makerUsername + ' at ' + #temporals.format(sub.submittedAt, 'yyyy-MM-dd HH:mm')}">Time</div>
+
+                                    <!-- Checker interaction panel -->
+                                    <div class="flex items-center space-x-2 pt-1 border-t mt-1">
+                                        <!-- View / Download is mandatory before Checker can Approve -->
+                                        <a th:href="@{/submissions/view/{id}(id=${sub.id})}" target="_blank"
+                                           class="text-[10px] bg-gray-100 hover:bg-gray-200 text-gray-700 font-bold px-2 py-1 rounded border">
+                                            👁️ View File
+                                        </a>
+
+                                        <!-- Approver buttons (Only visible to Checker/Admin and if status is PENDING) -->
+                                        <div class="flex items-center space-x-1" th:if="${sub.status == 'PENDING' and (#authorization.expression('hasRole(''ROLE_CHECKER'')') or #authorization.expression('hasRole(''ROLE_ADMIN'')'))}">
+                                            <!-- If Checker hasn't viewed it yet, show disabled approval buttons with instructions -->
+                                            <div th:if="${!sub.checkedByChecker}" class="text-[9px] text-amber-600 font-bold italic">
+                                                (Must view file to approve)
+                                            </div>
+
+                                            <div th:if="${sub.checkedByChecker}" class="flex items-center space-x-1">
+                                                <a th:href="@{/submissions/approve/{id}(id=${sub.id})}" class="text-[10px] bg-green-600 hover:bg-green-700 text-white font-bold px-2.5 py-1 rounded">
+                                                    ✓ Approve
+                                                </a>
+                                                <a th:href="@{/submissions/reject/{id}(id=${sub.id})}" class="text-[10px] bg-red-600 hover:bg-red-700 text-white font-bold px-2.5 py-1 rounded">
+                                                    ✗ Reject
+                                                </a>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+
+        </main>
+    </div>
+
+    <!-- Page Footer -->
+    <footer class="bg-gray-100 border-t py-4 text-center text-xs text-gray-500 mt-auto">
+        <p>&copy; 2026 <span th:text="${appName}">Software Development Document Environment</span>. Mapped exactly with 74 unique SDLC deliverable templates.</p>
+    </footer>
+</body>
+</html>

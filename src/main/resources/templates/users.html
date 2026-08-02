@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>User Management & Accounts - Software Development Document Environment</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gray-50 text-gray-800 font-sans min-h-screen flex flex-col">
+
+    <header class="bg-blue-900 text-white shadow-lg py-4 px-6 flex justify-between items-center">
+        <div class="flex items-center space-x-3">
+            <h1 class="text-xl font-black uppercase tracking-wider" th:text="${appName}">Software Development Document Environment</h1>
+        </div>
+        <a href="/" class="bg-blue-600 hover:bg-blue-700 text-white text-xs font-bold px-4 py-2 rounded-lg">
+            🏠 Back to Dashboard
+        </a>
+    </header>
+
+    <div class="flex-1 max-w-7xl w-full mx-auto p-6 space-y-6">
+        <div class="bg-white border rounded-xl shadow-sm p-6">
+            <div class="flex justify-between items-center border-b pb-4 mb-6">
+                <div>
+                    <h2 class="text-lg font-bold text-gray-800">User Maintenance console</h2>
+                    <p class="text-xs text-gray-500">Lock, unlock, reset passwords and maintain user profiles.</p>
+                </div>
+            </div>
+
+            <!-- Alert messages -->
+            <div th:if="${message}" class="mb-4 p-4 bg-green-50 border-l-4 border-green-500 rounded text-green-700 text-xs font-bold" th:text="${message}"></div>
+
+            <!-- Users List Table -->
+            <div class="overflow-x-auto">
+                <table class="w-full text-left border-collapse text-xs">
+                    <thead>
+                        <tr class="bg-gray-100 uppercase text-gray-500 font-bold border-b">
+                            <th class="p-3">Username</th>
+                            <th class="p-3">Full Name</th>
+                            <th class="p-3">Role / Profile</th>
+                            <th class="p-3">Failed Attempts</th>
+                            <th class="p-3">Account Locked</th>
+                            <th class="p-3">Password Modified</th>
+                            <th class="p-3 text-right">Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr th:each="user : ${users}" class="border-b hover:bg-gray-50">
+                            <td class="p-3 font-bold text-gray-700" th:text="${user.username}">user</td>
+                            <td class="p-3 text-gray-600" th:text="${user.fullName}">Name</td>
+                            <td class="p-3">
+                                <span class="bg-blue-100 text-blue-700 px-2 py-0.5 rounded font-bold" th:text="${user.role}">ROLE</span>
+                            </td>
+                            <td class="p-3 text-gray-600" th:text="${user.failedAttempts}">0</td>
+                            <td class="p-3">
+                                <span th:if="${user.accountLocked}" class="bg-red-100 text-red-700 px-2 py-0.5 rounded font-bold">LOCKED</span>
+                                <span th:if="${!user.accountLocked}" class="bg-green-100 text-green-700 px-2 py-0.5 rounded font-bold">ACTIVE</span>
+                            </td>
+                            <td class="p-3 text-gray-500" th:text="${user.passwordUpdatedAt}">Date</td>
+                            <td class="p-3 text-right space-x-1">
+                                <!-- Lock/Unlock buttons -->
+                                <a th:if="${!user.accountLocked}" th:href="@{/admin/users/lock/{username}(username=${user.username})}"
+                                   class="bg-amber-600 hover:bg-amber-700 text-white font-bold px-2.5 py-1 rounded">
+                                    🔒 Lock
+                                </a>
+                                <a th:if="${user.accountLocked}" th:href="@{/admin/users/unlock/{username}(username=${user.username})}"
+                                   class="bg-green-600 hover:bg-green-700 text-white font-bold px-2.5 py-1 rounded">
+                                    🔑 Unlock
+                                </a>
+
+                                <!-- Reset Password via dialog/mock prompt -->
+                                <form th:action="@{/admin/users/reset-password}" method="POST" class="inline-block">
+                                    <input type="hidden" name="username" th:value="${user.username}">
+                                    <input type="text" name="newPassword" value="password" required class="px-2 py-1 border rounded text-xs w-24">
+                                    <button type="submit" class="bg-blue-600 hover:bg-blue-700 text-white font-bold px-2 py-1 rounded">
+                                        Reset Pass
+                                    </button>
+                                </form>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <footer class="bg-gray-100 border-t py-4 text-center text-xs text-gray-500 mt-auto">
+        <p>&copy; 2026 Software Development Document Environment. Admin Maintenance Console.</p>
+    </footer>
+</body>
+</html>
