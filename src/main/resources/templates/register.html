@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Create Account - Software Development Document Environment</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        body {
+            background: linear-gradient(135deg, #1e3a8a 0%, #0f172a 100%);
+        }
+    </style>
+</head>
+<body class="h-screen flex items-center justify-center font-sans">
+    <div class="bg-white p-10 rounded-2xl shadow-2xl w-full max-w-md border border-gray-100">
+        <div class="text-center mb-6">
+            <h1 class="text-2xl font-extrabold text-gray-800">Create Account</h1>
+            <p class="text-sm text-gray-500 mt-1">Register for the Document Environment</p>
+        </div>
+
+        <div th:if="${error}" class="mb-4 p-4 bg-red-50 border-l-4 border-red-500 rounded text-red-700 text-xs font-semibold" th:text="${error}">
+        </div>
+
+        <form th:action="@{/register}" method="POST" class="space-y-4">
+            <div>
+                <label class="block text-xs font-bold text-gray-600 uppercase mb-1">Username</label>
+                <input type="text" name="username" required
+                       class="w-full px-4 py-2.5 rounded-lg border border-gray-300 focus:ring-2 focus:ring-blue-400 focus:outline-none transition text-sm text-gray-700"
+                       placeholder="Unique username">
+            </div>
+
+            <div>
+                <label class="block text-xs font-bold text-gray-600 uppercase mb-1">Full Name</label>
+                <input type="text" name="fullName" required
+                       class="w-full px-4 py-2.5 rounded-lg border border-gray-300 focus:ring-2 focus:ring-blue-400 focus:outline-none transition text-sm text-gray-700"
+                       placeholder="e.g. John Doe">
+            </div>
+
+            <div>
+                <label class="block text-xs font-bold text-gray-600 uppercase mb-1">Password</label>
+                <input type="password" name="password" required
+                       class="w-full px-4 py-2.5 rounded-lg border border-gray-300 focus:ring-2 focus:ring-blue-400 focus:outline-none transition text-sm text-gray-700"
+                       placeholder="••••••••">
+            </div>
+
+            <div>
+                <label class="block text-xs font-bold text-gray-600 uppercase mb-1">Role / Profile</label>
+                <select name="role" class="w-full px-4 py-2.5 rounded-lg border border-gray-300 focus:ring-2 focus:ring-blue-400 focus:outline-none transition text-sm text-gray-700">
+                    <option value="MAKER">MAKER (Document Submission)</option>
+                    <option value="CHECKER">CHECKER (Verifier / Approver)</option>
+                    <option value="ADMIN">ADMIN (Maintenance / Config)</option>
+                </select>
+            </div>
+
+            <button type="submit"
+                    class="w-full bg-blue-600 hover:bg-blue-700 text-white font-bold py-3 px-4 rounded-lg transition duration-200 shadow-md">
+                Register
+            </button>
+        </form>
+
+        <div class="text-center mt-6 border-t pt-4">
+            <p class="text-xs text-gray-500">Already registered? <a href="/login" class="text-blue-600 font-bold hover:underline">Sign In</a></p>
+        </div>
+    </div>
+</body>
+</html>
